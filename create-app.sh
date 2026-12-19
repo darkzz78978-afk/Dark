@@ -21,10 +21,7 @@ include(":app")
 EOF
 
 cat << 'EOF' > app/build.gradle.kts
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android") version "1.9.24" apply false
-}
+
 
 plugins {
     id("com.android.application")
