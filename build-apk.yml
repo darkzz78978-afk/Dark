@@ -1,4 +1,4 @@
-name: Build DARK AI APK
+name: Build APK
 
 on:
   push:
@@ -10,29 +10,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Run APK creation script
+      - name: Make create-app.sh executable and run it
         run: |
-          bash create-app.sh
+          chmod +x create-app.sh
+          ./create-app.sh
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DARK-AI-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: app-debug
+          path: '**/build/outputs/apk/debug/*.apk'
